@@ -1,26 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Tailwind v4 Theme ──────────────────────────────────── */
+@theme {
+  /* Neon cyberpunk palette */
+  --color-neon-purple: #a855f7;
+  --color-neon-violet: #7c3aed;
+  --color-neon-pink: #ec4899;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-blue: #3b82f6;
+  --color-neon-green: #10b981;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Dark backgrounds */
+  --color-dark-900: #04040f;
+  --color-dark-800: #080814;
+  --color-dark-700: #0d0d1a;
+  --color-dark-600: #111124;
+  --color-dark-500: #16162e;
+  --color-dark-400: #1c1c38;
+  --color-dark-300: #252550;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Font families */
+  --font-family-sans: 'Space Grotesk', Inter, system-ui, sans-serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+
+  /* Custom shadows */
+  --shadow-neon-purple: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.2);
+  --shadow-neon-pink: 0 0 20px rgba(236, 72, 153, 0.5), 0 0 40px rgba(236, 72, 153, 0.2);
+  --shadow-neon-cyan: 0 0 20px rgba(34, 211, 238, 0.5), 0 0 40px rgba(34, 211, 238, 0.2);
+  --shadow-glow-sm: 0 0 10px rgba(168, 85, 247, 0.3);
+  --shadow-glow-md: 0 0 25px rgba(168, 85, 247, 0.4);
+  --shadow-glow-lg: 0 0 50px rgba(168, 85, 247, 0.5);
+  --shadow-card-glow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(168, 85, 247, 0.2);
+
+  /* Custom animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-slide-up: slide-up 0.6s ease-out;
+  --animate-fade-in: fade-in 0.8s ease-out;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-gradient-shift: gradient-shift 4s ease infinite;
+  --animate-shimmer: shimmer 2s infinite;
+  --animate-bounce-slow: bounce 3s infinite;
+
+  /* Keyframes */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.8), 0 0 60px rgba(168, 85, 247, 0.4); }
+  }
+  @keyframes slide-up {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── CSS Custom Properties ─────────────────────────────── */
+:root {
+  --bg-primary: #04040f;
+  --bg-secondary: #080814;
+  --bg-card: rgba(13, 13, 26, 0.8);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --border-neon: rgba(168, 85, 247, 0.3);
 }
+
+/* ─── Base Reset ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #080814; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #7c3aed, #a855f7);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+/* ─── Selection ──────────────────────────────────────────── */
+::selection { background: rgba(168, 85, 247, 0.3); color: #f8fafc; }
+
+/* ─── Glassmorphism ──────────────────────────────────────── */
+.glass {
+  background: rgba(13, 13, 26, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+/* ─── Neon Text ──────────────────────────────────────────── */
+.text-neon {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-neon-cyan {
+  background: linear-gradient(135deg, #22d3ee, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow Effects ───────────────────────────────────────── */
+.glow-purple { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.2); }
+.glow-pink   { box-shadow: 0 0 20px rgba(236, 72, 153, 0.5), 0 0 40px rgba(236, 72, 153, 0.2); }
+.glow-cyan   { box-shadow: 0 0 20px rgba(34, 211, 238, 0.5), 0 0 40px rgba(34, 211, 238, 0.2); }
+
+/* ─── Gradient Backgrounds ───────────────────────────────── */
+.bg-cyber-mesh {
+  background-color: #04040f;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
+}
+.bg-hero-gradient {
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(124, 58, 237, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(236, 72, 153, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 10%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+}
+.bg-neon-gradient {
+  background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+}
+.bg-dark-900 { background-color: #04040f; }
+
+/* ─── Grid Pattern ───────────────────────────────────────── */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ─── Button Styles ──────────────────────────────────────── */
+.btn-neon {
+  background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: 0.5s;
+}
+.btn-neon:hover::before { left: 100%; }
+.btn-neon:hover {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.6), 0 0 60px rgba(168, 85, 247, 0.3);
+  transform: translateY(-2px);
+}
+.btn-neon:disabled {
+  animation: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-ghost {
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: #a855f7;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-ghost:hover {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* ─── Input Styles ───────────────────────────────────────── */
+.input-neon {
+  background: rgba(13, 13, 26, 0.8);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+.input-neon:focus {
+  outline: none;
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1), 0 0 20px rgba(168, 85, 247, 0.2);
+}
+.input-neon::placeholder { color: #475569; }
+
+/* ─── Shimmer Loading ─────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(168, 85, 247, 0.1) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ─── Progress Bar ───────────────────────────────────────── */
+.progress-glow {
+  background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+  animation: gradient-shift 2s ease infinite;
+  background-size: 200% 100%;
+}
+
+/* ─── Container ──────────────────────────────────────────── */
+.container-app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+@media (min-width: 640px) { .container-app { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { .container-app { padding: 0 2rem; } }
+
+/* ─── Shadow utilities ───────────────────────────────────── */
+.shadow-neon-purple { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.2); }
+.shadow-neon-pink   { box-shadow: 0 0 20px rgba(236, 72, 153, 0.5), 0 0 40px rgba(236, 72, 153, 0.2); }
+.shadow-neon-cyan   { box-shadow: 0 0 20px rgba(34, 211, 238, 0.5), 0 0 40px rgba(34, 211, 238, 0.2); }
+.shadow-glow-sm     { box-shadow: 0 0 10px rgba(168, 85, 247, 0.3); }
+.shadow-glow-md     { box-shadow: 0 0 25px rgba(168, 85, 247, 0.4); }
+.shadow-glow-lg     { box-shadow: 0 0 50px rgba(168, 85, 247, 0.5); }
+
+/* ─── Color utilities ────────────────────────────────────── */
+.text-neon-purple { color: #a855f7; }
+.text-neon-violet { color: #7c3aed; }
+.text-neon-pink   { color: #ec4899; }
+.text-neon-cyan   { color: #22d3ee; }
+
+.border-neon-purple  { border-color: #a855f7; }
+.border-neon-pink    { border-color: #ec4899; }
+.border-neon-cyan    { border-color: #22d3ee; }
+
+/* ─── Animate utilities ──────────────────────────────────── */
+.animate-float         { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow    { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-gradient-shift { animation: gradient-shift 4s ease infinite; }
+.animate-shimmer       { animation: shimmer 2s infinite; }
+.animate-slide-up      { animation: slide-up 0.6s ease-out; }
+.animate-fade-in       { animation: fade-in 0.8s ease-out; }
